@@ -1,0 +1,33 @@
+# Python
+*.py[cod]
+*$py.class
+__pycache__/
+.pytest_cache/
+
+# Virtual env / packaging
+venv/
+ENV/
+env/
+.venv/
+pip-wheel-metadata/
+*.egg-info/
+dist/
+build/
+
+# Test output / coverage
+htmlcov/
+coverage.xml
+*.log
+reports/
+test-output/
+
+# Environment / secrets
+.env
+.env.*
+credentials.json
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
