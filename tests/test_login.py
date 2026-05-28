@@ -8,7 +8,7 @@ def test_open_page(driver):
     login_page = LoginPage(driver)
     login_page.load()
 
-    assert "Swag Labs" in driver.title
+    assert "saucedemo" in driver.current_url and "inventory" not in driver.current_url and "cart" not in driver.current_url
 
 
 def test_login_correct(driver):

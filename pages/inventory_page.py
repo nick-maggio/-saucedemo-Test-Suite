@@ -3,6 +3,9 @@
 from selenium.webdriver.common.by import By
 from pages.base_page import BasePage
 from pages.login_page import LoginPage
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
+import time
 
 
 class InventoryPage(BasePage):
@@ -19,11 +22,12 @@ class InventoryPage(BasePage):
 
     def load(self):
         """Navigate to the inventory page, logging in first if redirected away."""
-        self.open_url(self.URL)
-        if "inventory.html" not in self.driver.current_url:
+        if "inventory" not in self.driver.current_url and "cart" not in self.driver.current_url:
             login_page = LoginPage(self.driver)
             login_page.load()
             login_page.login("standard_user", "secret_sauce")
+        else:
+            self.open_url(self.URL)           
         self.find(self.INVENTORY_CONTAINER)
 
     def add_first_item_to_cart(self):

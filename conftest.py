@@ -52,11 +52,12 @@ def driver(request):
         options = webdriver.ChromeOptions()
         # Suppress Chrome's password-manager save prompts and breach warnings,
         # which would otherwise block test execution on saucedemo.com.
-        options.add_experimental_option("prefs", {
-            "credentials_enable_service": False,
-            "profile.password_manager_enabled": False,
-        })
-        options.add_argument("--disable-features=PasswordLeakDetection")
+        options.add_argument("--deny-permission-prompts")
+        options.add_argument("--disable-features=PrivacySandboxSettings4")
+        options.add_argument("--disable-notifications")
+        options.add_argument("--noerrdialogs")
+        options.add_argument("--disable-save-password-bubble")
+        options.add_argument("--guest")
         service = ChromeService(ChromeDriverManager().install())
         driver = webdriver.Chrome(service=service, options=options)
     elif browser == "edge":
